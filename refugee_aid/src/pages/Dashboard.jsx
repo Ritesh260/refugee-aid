@@ -12,10 +12,16 @@ const AdminDashboard = () => {
   const [volunteers, setVolunteers] = useState([]);
   const [activeTab, setActiveTab] = useState("dashboard");
 
-  useEffect(() => {
-  fetchUsers();
-  fetchRequests();
-  fetchVolunteers();
+ useEffect(() => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    navigate("/login");
+  } else {
+    fetchUsers();
+    fetchRequests();
+    fetchVolunteers();
+  }
 }, []);
 
   const fetchUsers = async () => {
@@ -99,10 +105,16 @@ const fetchVolunteers = async () => {
   }
 
 };
-  const logoutHandler = () => {
-    localStorage.clear();
+ const logoutHandler = () => {
+  const confirmLogout = window.confirm("Are you sure you want to logout?");
+
+  if (confirmLogout) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
     navigate("/login");
-  };
+  }
+};
 
   const totalUsers = users.length;
   const totalVolunteers = volunteers.length;

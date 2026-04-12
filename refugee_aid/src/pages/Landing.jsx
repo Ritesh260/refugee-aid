@@ -17,7 +17,7 @@ const Landing = () => {
   return (
     <div className="w-full">
       {/* HERO */}
-      <section
+      <section id="home"
         className="min-h-screen flex items-center justify-center bg-cover bg-center relative"
         style={{
           backgroundImage:
@@ -65,7 +65,7 @@ const Landing = () => {
       </section>
 
       {/* ABOUT */}
-      <section className="py-20 bg-gray-50">
+      <section id="about" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
           <motion.img
             initial={{ opacity: 0, x: -40 }}
@@ -97,7 +97,7 @@ const Landing = () => {
       </section>
 
       {/* SERVICES */}
-      <section className="py-20">
+      <section id="services" className="py-20">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <h2 className="text-4xl font-bold mb-12">Our Services</h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">

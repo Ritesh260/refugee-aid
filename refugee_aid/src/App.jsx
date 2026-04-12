@@ -1,5 +1,8 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
+
+import SplashScreen from "./components/SplashScreen"; 
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import PublicLayout from "./layouts/PublicLayout";
 import Landing from "./pages/Landing";
@@ -10,11 +13,25 @@ import Contact from "./pages/Contact";
 import AidRequest from "./pages/AidRequest";
 import UserDashboard from "./pages/UserDashboard";
 import VolunteerDashboard from "./pages/VolunteerDashboard";
-import VolunteerForm from "./pages/VolunteerForm"
+import VolunteerForm from "./pages/VolunteerForm";
 import RefugeeDetails from "./pages/refugee/RefugeeDetails";
+
 const App = () => {
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 4000);
+  }, []);
+
+  // Splash Screen
+  if (loading) return <SplashScreen />;
+
   return (
     <Routes>
+
       {/* Public Routes */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Landing />} />
@@ -24,12 +41,53 @@ const App = () => {
         <Route path="/request-help" element={<AidRequest />} />
       </Route>
 
-      {/* Admin User & Volunteer Dashboard */}
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/volunteer-form" element={<VolunteerForm/>}/>
-      <Route path="/user-dashboard" element={<UserDashboard />} />
-<Route path="/volunteer-dashboard" element={<VolunteerDashboard />} />
- <Route path="/refugee/:id" element={<RefugeeDetails />} />
+     
+
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/user-dashboard"
+        element={
+          <ProtectedRoute>
+            <UserDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/volunteer-dashboard"
+        element={
+          <ProtectedRoute>
+            <VolunteerDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/volunteer-form"
+        element={
+          <ProtectedRoute>
+            <VolunteerForm />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/refugee/:id"
+        element={
+          <ProtectedRoute>
+            <RefugeeDetails />
+          </ProtectedRoute>
+        }
+      />
+
     </Routes>
   );
 };

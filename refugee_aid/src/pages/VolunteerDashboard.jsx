@@ -1,14 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { HandHeart, CheckCircle, LogOut } from "lucide-react";
 import axios from "axios";
-
+import { useNavigate } from "react-router-dom";
 const VolunteerDashboard = () => {
 
   const [tasks, setTasks] = useState([]);
+const navigate = useNavigate();
+ useEffect(() => {
+  const token = localStorage.getItem("token");
 
-  useEffect(() => {
+  if (!token) {
+    navigate("/login");
+  } else {
     fetchTasks();
-  }, []);
+  }
+}, []);
 
   const fetchTasks = async () => {
     try {
@@ -48,6 +54,16 @@ const VolunteerDashboard = () => {
     console.log(error);
   }
 };
+const logoutHandler = () => {
+  const confirmLogout = window.confirm("Are you sure you want to logout?");
+
+  if (confirmLogout) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    navigate("/login");
+  }
+};
 
   return (
     <div className="min-h-screen flex bg-slate-100">
@@ -66,9 +82,12 @@ const VolunteerDashboard = () => {
           </li>
         </ul>
 
-        <button className="mt-10 w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 py-2 rounded-lg transition">
-          <LogOut size={18} /> Logout
-        </button>
+       <button
+  onClick={logoutHandler}
+  className="mt-10 w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 py-2 rounded-lg transition"
+>
+  <LogOut size={18} /> Logout
+</button>
       </aside>
 
       {/* Main */}
